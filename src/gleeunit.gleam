@@ -1,4 +1,3 @@
-import gleam/function
 import gleam/io
 @target(javascript)
 import gleam/list
@@ -99,17 +98,16 @@ fn find_matching_test_module_files(test_module_files) {
   })
   |> list.filter(fn(module_name) {
     let absolute_module_file_name = get_cwd() <> "/" <> module_name
-
-    file_exists(absolute_module_file_name)
-    |> function.tap(fn(exists) {
-      case exists {
-        True -> Nil
-        False ->
-          io.println_error(
-            "Error: Could not find " <> absolute_module_file_name,
-          )
+    let exists = file_exists(absolute_module_file_name)
+    case exists {
+      True -> True
+      False -> {
+        io.println_error(
+          "Error: Could not find " <> absolute_module_file_name,
+        )
+        False
       }
-    })
+    }
   })
 }
 
